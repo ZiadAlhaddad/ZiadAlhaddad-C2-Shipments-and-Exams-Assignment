@@ -134,5 +134,112 @@ while (true)
 
         Console.WriteLine("Unknown center. Enter Berlin, Cairo or Dubai.");
     }
+    string destination;
+
+    while (true)
+    {
+        Console.Write("Destination (Berlin, Cairo or Dubai): ");
+        string enteredDestination =
+            (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+        if (enteredDestination == "berlin")
+        {
+            destination = "Berlin";
+        }
+        else if (enteredDestination == "cairo")
+        {
+            destination = "Cairo";
+        }
+        else if (enteredDestination == "dubai")
+        {
+            destination = "Dubai";
+        }
+        else
+        {
+            Console.WriteLine("Unknown center. Enter Berlin, Cairo or Dubai.");
+            continue;
+        }
+
+        if (destination == origin)
+        {
+            Console.WriteLine("Destination must be different from origin.");
+            continue;
+        }
+
+        break;
+    }
+
+    string category;
+
+    while (true)
+    {
+        Console.Write("Category (Express, Standard or Heavy Cargo): ");
+        string enteredCategory =
+            (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+        if (enteredCategory == "express")
+        {
+            category = "Express";
+            break;
+        }
+
+        if (enteredCategory == "standard")
+        {
+            category = "Standard";
+            break;
+        }
+
+        if (enteredCategory == "heavy cargo")
+        {
+            category = "Heavy Cargo";
+            break;
+        }
+
+        Console.WriteLine("Unknown category.");
+    }
+
+    TimeZoneInfo originTimeZone =
+        TimeZoneInfo.FindSystemTimeZoneById(originTimeZoneId);
+
+    DateTime registrationLocalTime;
+
+    while (true)
+    {
+        Console.Write("Registration date (yyyy-MM-dd): ");
+        string enteredDate = (Console.ReadLine() ?? "").Trim();
+
+        Console.Write("Registration time (HH:mm): ");
+        string enteredTime = (Console.ReadLine() ?? "").Trim();
+
+        string enteredDateAndTime = enteredDate + " " + enteredTime;
+
+        bool hasValidDateAndTime = DateTime.TryParseExact(
+            enteredDateAndTime,
+            "yyyy-MM-dd HH:mm",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out DateTime parsedRegistrationTime);
+
+        if (!hasValidDateAndTime)
+        {
+            Console.WriteLine("Invalid date or time.");
+            continue;
+        }
+
+        if (originTimeZone.IsInvalidTime(parsedRegistrationTime))
+        {
+            Console.WriteLine("This time does not exist. Enter another time.");
+            continue;
+        }
+
+        if (originTimeZone.IsAmbiguousTime(parsedRegistrationTime))
+        {
+            Console.WriteLine("This time happens twice. Enter another time.");
+            continue;
+        }
+
+        registrationLocalTime = parsedRegistrationTime;
+        break;
+    }
 
 }
