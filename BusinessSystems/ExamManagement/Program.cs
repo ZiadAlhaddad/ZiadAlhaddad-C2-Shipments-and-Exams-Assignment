@@ -59,3 +59,106 @@ while (true)
     examStartGermany = parsedExamStart;
     break;
 }
+
+int examDurationMinutes;
+
+while (true)
+{
+    Console.Write("Duration in minutes (1-480): ");
+    string enteredDuration = (Console.ReadLine() ?? "").Trim();
+
+    bool isValidDuration =
+        int.TryParse(enteredDuration, out int parsedDuration)
+        && parsedDuration >= 1
+        && parsedDuration <= 480;
+
+    if (isValidDuration)
+    {
+        examDurationMinutes = parsedDuration;
+        break;
+    }
+
+    Console.WriteLine("Invalid duration.");
+}
+
+DateTime examStartUtc =
+    TimeZoneInfo.ConvertTimeToUtc(examStartGermany, germanyTimeZone);
+
+DateTime examEndUtc =
+    examStartUtc.AddMinutes(examDurationMinutes);
+
+DateTime examEndGermany =
+    TimeZoneInfo.ConvertTimeFromUtc(examEndUtc, germanyTimeZone);
+
+DateTime loginOpensUtc = examStartUtc.AddMinutes(-30);
+DateTime loginClosesUtc = examStartUtc.AddMinutes(15);
+
+StringBuilder examTimesBuilder = new StringBuilder();
+
+examTimesBuilder.AppendLine(
+    "Exam".PadRight(14) + ": " + examTitle);
+
+examTimesBuilder.AppendLine(
+    "Germany".PadRight(14) + ": "
+    + examStartGermany.ToString(
+        "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+    + " to "
+    + examEndGermany.ToString(
+        "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
+
+examTimesBuilder.AppendLine(
+    "UTC".PadRight(14) + ": "
+    + examStartUtc.ToString(
+        "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+    + " to "
+    + examEndUtc.ToString(
+        "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
+
+examTimesBuilder.AppendLine(
+    "Login opens".PadRight(14) + ": "
+    + loginOpensUtc.ToString(
+        "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+    + " UTC");
+
+examTimesBuilder.AppendLine(
+    "Login closes".PadRight(14) + ": "
+    + loginClosesUtc.ToString(
+        "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+    + " UTC");
+
+Console.Write(examTimesBuilder.ToString());
+
+string answerKey;
+
+while (true)
+{
+    Console.Write("Answer key: ");
+    string enteredAnswerKey =
+        (Console.ReadLine() ?? "").Replace(" ", "").ToUpperInvariant();
+
+    StringBuilder cleanAnswerKeyBuilder = new StringBuilder();
+    bool isValidAnswerKey = enteredAnswerKey.Length > 0;
+
+    for (int i = 0; i < enteredAnswerKey.Length; i++)
+    {
+        char answer = enteredAnswerKey[i];
+
+        if (answer >= 'A' && answer <= 'D')
+        {
+            cleanAnswerKeyBuilder.Append(answer);
+        }
+        else
+        {
+            isValidAnswerKey = false;
+            break;
+        }
+    }
+
+    if (isValidAnswerKey)
+    {
+        answerKey = cleanAnswerKeyBuilder.ToString();
+        break;
+    }
+
+    Console.WriteLine("Invalid answer key. Use the letters A to D only.");
+}
