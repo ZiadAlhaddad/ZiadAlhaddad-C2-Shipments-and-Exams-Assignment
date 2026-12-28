@@ -736,3 +736,47 @@ while (true)
     }
 }
 
+StringBuilder endOfDayBuilder = new StringBuilder();
+
+endOfDayBuilder.AppendLine("CANDIDATES TODAY: " + candidateCount);
+endOfDayBuilder.Append(dailyCandidateList.ToString());
+
+endOfDayBuilder.AppendLine(
+    "Accepted".PadRight(20) + ": " + acceptedCount);
+
+endOfDayBuilder.AppendLine(
+    "Rejected".PadRight(20) + ": " + rejectedCount);
+
+endOfDayBuilder.AppendLine(
+    "Passed".PadRight(20) + ": " + passedCount);
+
+endOfDayBuilder.AppendLine(
+    "Failed".PadRight(20) + ": " + failedCount);
+
+endOfDayBuilder.AppendLine(
+    "Invalid submission".PadRight(20) + ": "
+    + invalidSubmissionCount);
+
+if (scoredCandidateCount == 0)
+{
+    endOfDayBuilder.AppendLine("Average score       : N/A");
+    endOfDayBuilder.AppendLine("Highest score       : N/A");
+}
+else
+{
+    double averageScore = totalScore / scoredCandidateCount;
+
+    endOfDayBuilder.AppendLine(
+        "Average score".PadRight(20) + ": "
+        + averageScore.ToString(
+            "F2", CultureInfo.InvariantCulture)
+        + "%");
+
+    endOfDayBuilder.AppendLine(
+        "Highest score".PadRight(20) + ": "
+        + highestScore.ToString(
+            "F2", CultureInfo.InvariantCulture)
+        + "%");
+}
+
+Console.Write(endOfDayBuilder.ToString());
